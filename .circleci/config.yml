@@ -15,6 +15,10 @@ jobs:
            git clone --depth=1 https://github.com/${CIRCLE_PROJECT_USERNAME}/${CIRCLE_PROJECT_REPONAME} -b ${CIRCLE_BRANCH} .
            bash build.sh
 
+      - store_artifacts:
+          path: zone_lavender/lavender.zip
+          destination: lavender.zip
+
       - run:
           name: Upload to Pixeldrain
           command: |
